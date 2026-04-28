@@ -46,8 +46,12 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
 
   const handlePlaceOrder = () => {
     // 1. YOUR SETTINGS
-    const PHONE_NUMBER = "2348103863546"; // Use your full number here
+    const PHONE_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
+    if (!PHONE_NUMBER) {
+      console.error("WhatsApp number is not configured.");
+      return;
+    }
     // 2. FORMAT THE ITEM LIST
     const itemList = cartItems
       .map(
@@ -70,14 +74,18 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
     // 5. SMART REDIRECT LOGIC
     // Check if user is on mobile
     const isMobile = /iPhone|Android/i.test(navigator.userAgent);
-    
+
     if (isMobile) {
       // Use the deep link protocol for a seamless jump on mobile
       window.location.href = `whatsapp://send?phone=${PHONE_NUMBER}&text=${encodedMessage}`;
     } else {
       // On desktop, use the API link in a smaller popup window for a cleaner look
       const whatsappUrl = `https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${encodedMessage}`;
-      window.open(whatsappUrl, "WhatsApp", "width=600,height=700,status=no,scrollbars=yes,resizable=yes");
+      window.open(
+        whatsappUrl,
+        "WhatsApp",
+        "width=600,height=700,status=no,scrollbars=yes,resizable=yes",
+      );
     }
   };
 
