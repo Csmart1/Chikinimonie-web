@@ -177,8 +177,20 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                         key={item.id}
                         className="flex gap-4 bg-white p-4 rounded-3xl shadow-sm border border-[#1a0502]/5"
                       >
-                        <div className="w-20 h-20 bg-[#F9F6F2] rounded-2xl flex-shrink-0 flex items-center justify-center text-[#1a0502]/20 font-black text-[10px]">
-                          IMG
+                        <div className="w-20 h-20 bg-[#F9F6F2] rounded-2xl flex-shrink-0 overflow-hidden border border-[#1a0502]/5 relative">
+                          {item.image ? (
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                              onError={(e) => {
+                              }}
+                            />
+                             ) : (
+                            <div className="w-full h-full flex items-center justify-center text-[#1a0502]/20 font-black text-[10px]">
+                              NO IMG
+                            </div>
+                          )}
                         </div>
                         <div className="flex-1 py-1">
                           <div className="flex justify-between">
