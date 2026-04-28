@@ -23,9 +23,6 @@ export default function LayoutClientWrapper({ children }: { children: React.Reac
       <CartDrawer 
         isOpen={isDrawerOpen} 
         onClose={() => setIsDrawerOpen(false)} 
-        cartItems={cartItems}
-        updateQuantity={updateQuantity}
-        removeItem={removeItem}
       />
 
       {children}

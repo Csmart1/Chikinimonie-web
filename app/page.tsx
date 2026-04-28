@@ -65,7 +65,7 @@ export default function Home() {
       <Hero />
 
       <div id="menu">
-        <RestaurantSection addToCart={addToCart} />
+        <RestaurantSection />
       </div>
 
       {/* 1. Why Choose Us Section */}
@@ -88,9 +88,6 @@ export default function Home() {
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
-        cartItems={cart}
-        updateQuantity={updateQuantity}
-        removeItem={removeItem}
       />
     </main>
   );
