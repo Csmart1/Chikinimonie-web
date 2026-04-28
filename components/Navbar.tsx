@@ -104,7 +104,7 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.4 }}
-            className="fixed inset-0 z-40 bg-[#0a0a0a] pt-32 px-10 flex flex-col md:hidden"
+            className="fixed inset-0 z-40 bg-[#2a0a04] pt-32 px-10 flex flex-col md:hidden"
           >
             <div className="flex flex-col space-y-8 items-start">
               <a 

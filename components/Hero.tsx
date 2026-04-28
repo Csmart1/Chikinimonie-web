@@ -54,9 +54,7 @@ const Hero = () => {
   };
 
   return (
-    // 1. Set to 90vh and added pt-32 for breathing room from navbar
     <section className="relative min-h-screen flex items-center pt-32 md:pt-40 lg:pt-48 pb-16 overflow-hidden">
-      {/* --- BACKGROUND LAYER (UNTOUCHED) --- */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="wait">
           <motion.div
@@ -72,7 +70,6 @@ const Hero = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-8 lg:gap-12 items-center w-full relative z-10">
-        {/* LEFT SIDE: CONTENT (Comes first on mobile) */}
         <div className="space-y-4 md:space-y-6 flex flex-col justify-center order-1">
           <div className="h-10 overflow-hidden relative">
             <AnimatePresence mode="wait">

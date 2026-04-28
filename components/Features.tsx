@@ -35,7 +35,7 @@ const Features = () => {
   }, []);
 
   return (
-    <section className="relative py-24 bg-[#1a0502] overflow-hidden">
+    <section className="relative py-24 bg-[#2a0a04] overflow-hidden">
       {/* --- CINEMATIC FIXED BACKGROUND LAYER --- */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="wait">
