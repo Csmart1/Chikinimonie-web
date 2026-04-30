@@ -57,7 +57,7 @@ const FullMenuPage = () => {
       <div className="max-w-7xl mx-auto">
         <Link
           href="/#menu"
-          className="inline-flex items-center gap-2 text-[#1a0502]/40 hover:text-[#ff8a00] transition-colors mb-12 uppercase text-[10px] font-black tracking-widest"
+          className="inline-flex items-center gap-2 text-[#ff8a00] hover:text-[#1a0502]/60 transition-colors mb-12 uppercase text-[10px] font-black tracking-widest"
         >
           <ArrowLeft size={14} />
           Back to Featured

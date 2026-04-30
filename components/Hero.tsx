@@ -1,7 +1,8 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 const slides = [
   {
@@ -55,19 +56,25 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center pt-32 md:pt-40 lg:pt-48 pb-16 overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={bgIndex}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.25 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 3, ease: "easeInOut" }}
-            className="absolute inset-0 bg-cover bg-center grayscale-[20%]"
-            style={{ backgroundImage: `url(${bgImages[bgIndex]})` }}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={bgIndex}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.25 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 3, ease: "easeInOut" }}
+          className="absolute inset-0 z-0"
+        >
+          <Image
+            src={bgImages[bgIndex]}
+            alt="Background"
+            fill
+            priority // This tells Next.js to load this immediately
+            className="object-cover grayscale-[20%]"
+            sizes="100vw"
           />
-        </AnimatePresence>
-      </div>
+        </motion.div>
+      </AnimatePresence>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-8 lg:gap-12 items-center w-full relative z-10">
         <div className="space-y-4 md:space-y-6 flex flex-col justify-center order-1">
@@ -131,9 +138,7 @@ const Hero = () => {
             </Link>
 
             <button className="group relative text-white font-bold text-[10px] md:text-xs uppercase tracking-widest py-2 transition-all duration-300">
-              <Link href="/full-menu">
-                 View Menu
-              </Link>
+              <Link href="/full-menu">View Menu</Link>
 
               <span className="absolute bottom-0 left-0 w-1/2 h-0.5 bg-chiki-gold transition-all duration-500 group-hover:w-full"></span>
             </button>
@@ -165,11 +170,15 @@ const Hero = () => {
             <div className="absolute w-[90%] h-[90%] bg-chiki-gold/10 blur-[80px] md:blur-[120px] rounded-full animate-pulse"></div>
 
             <div className="relative z-10 w-full max-w-[300px] md:max-w-[400px] lg:max-w-[500px] aspect-square rounded-full border-2 border-chiki-gold/30 p-2 md:p-4 bg-white/5 backdrop-blur-sm shadow-2xl overflow-hidden">
-              <div className="w-full h-full rounded-full border border-white/10 flex items-center justify-center bg-[#1a0502]/40 overflow-hidden">
-                <img
+              <div className="w-full h-full rounded-full border border-white/10 flex items-center justify-center bg-[#1a0502]/40 overflow-hidden relative">
+                {/* Added 'relative' to the div above because 'fill' needs a relative parent */}
+                <Image
                   src="/images/hero-bg.png"
                   alt="Signature Jollof Rice"
-                  className="w-full h-full object-cover rounded-full scale-110 hover:scale-118 transition-transform duration-700"
+                  fill
+                  priority
+                  className="object-cover scale-110 hover:scale-118 transition-transform duration-700"
+                  sizes="(max-width: 768px) 300px, 500px"
                 />
               </div>
             </div>
