@@ -10,6 +10,7 @@ import CultureScroll from "@/components/OurCulture";
 import Testimonials from "@/components/Testimonial";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer"
+import AiOrderBox from "@/components/AiOrderBox";
 
 interface CartItem {
   id: number;
@@ -65,6 +66,7 @@ export default function Home() {
       <Hero />
 
       <div id="menu">
+        <AiOrderBox />
         <RestaurantSection />
       </div>
 

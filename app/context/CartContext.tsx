@@ -23,6 +23,7 @@ interface CartContextType {
   addToCart: (item: any) => void;
   updateQuantity: (id: number, delta: number) => void;
   removeItem: (id: number) => void;
+  clearCart: () => void;
   // New States for WhatsApp Logic
   checkoutMode: 'dining' | 'delivery';
   setCheckoutMode: (mode: 'dining' | 'delivery') => void;
@@ -33,6 +34,8 @@ interface CartContextType {
 }
 
 const CartContext = createContext<CartContextType | null>(null);
+
+const CART_EXPIRY_MS = 10 * 60 * 1000; // 10 minutes
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -49,10 +52,25 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const isInitialized = useRef(false);
 
-  // 1. Load from storage ONCE on mount
+  // 1. Load from storage ONCE on mount (with 10-minute expiry check)
   useEffect(() => {
     const saved = localStorage.getItem("chiki_cart");
-    if (saved) {
+    const lastUpdated = localStorage.getItem("chiki_cart_updated_at");
+
+    if (saved && lastUpdated) {
+      const isExpired = Date.now() - Number(lastUpdated) > CART_EXPIRY_MS;
+      if (isExpired) {
+        localStorage.removeItem("chiki_cart");
+        localStorage.removeItem("chiki_cart_updated_at");
+        setCartItems([]);
+      } else {
+        try {
+          setCartItems(JSON.parse(saved));
+        } catch (e) {
+          console.error("Failed to parse cart", e);
+        }
+      }
+    } else if (saved) {
       try {
         setCartItems(JSON.parse(saved));
       } catch (e) {
@@ -71,10 +89,16 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     isInitialized.current = true;
   }, []);
 
-  // Save to storage
+  // Save to storage (and refresh timestamp whenever items change)
   useEffect(() => {
     if (isInitialized.current) {
-      localStorage.setItem("chiki_cart", JSON.stringify(cartItems));
+      if (cartItems.length > 0) {
+        localStorage.setItem("chiki_cart", JSON.stringify(cartItems));
+        localStorage.setItem("chiki_cart_updated_at", String(Date.now()));
+      } else {
+        localStorage.removeItem("chiki_cart");
+        localStorage.removeItem("chiki_cart_updated_at");
+      }
     }
   }, [cartItems]);
 
@@ -100,12 +124,19 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     setCartItems((prev) => prev.filter((i) => i.id !== id));
   };
 
+  const clearCart = () => {
+    setCartItems([]);
+    localStorage.removeItem("chiki_cart");
+    localStorage.removeItem("chiki_cart_updated_at");
+  };
+
   return (
     <CartContext.Provider value={{ 
       cartItems, 
       addToCart, 
       updateQuantity, 
       removeItem,
+      clearCart,
       checkoutMode,
       setCheckoutMode,
       tableNumber,

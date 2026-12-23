@@ -24,6 +24,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
     cartItems,
     updateQuantity,
     removeItem,
+    clearCart,
     checkoutMode,
     setCheckoutMode,
     tableNumber,
@@ -48,11 +49,13 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
     // 1. YOUR SETTINGS
     const PHONE_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
+    console.log("PHONE_NUMBER:", PHONE_NUMBER);
+
     if (!PHONE_NUMBER) {
       console.error("WhatsApp number is not configured.");
       return;
     }
-    // 2. FORMAT THE ITEM LIST
+  
     const itemList = cartItems
       .map(
         (item) =>
@@ -60,26 +63,25 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
       )
       .join("\n");
 
-    // 3. BUILD THE HEADER WITH BOLDING (*) AND SPACING (\n\n)
+    
     const header =
       checkoutMode === "dining"
         ? `*🍽️ NEW IN-HOUSE ORDER*\n\n*Table:* ${tableNumber || "Manual Entry"}`
         : `*🚚 NEW DELIVERY ORDER*\n\n*Name:* ${deliveryDetails.name}\n*Phone:* ${deliveryDetails.phone}\n*Address:* ${deliveryDetails.address}\n*Landmark:* ${deliveryDetails.landmark || "N/A"}`;
 
-    // 4. ASSEMBLE FINAL MESSAGE WITH CLEAR VERTICAL GAPS
+    
     const message = `${header}\n\n*--- ORDER ITEMS ---*\n${itemList}\n\n*Subtotal:* $${subtotal.toFixed(2)}\n*Delivery:* $${deliveryFee.toFixed(2)}\n*---*\n*TOTAL: $${total.toFixed(2)}*`;
 
     const encodedMessage = encodeURIComponent(message);
 
-    // 5. SMART REDIRECT LOGIC
-    // Check if user is on mobile
+   
     const isMobile = /iPhone|Android/i.test(navigator.userAgent);
 
     if (isMobile) {
-      // Use the deep link protocol for a seamless jump on mobile
+      
       window.location.href = `whatsapp://send?phone=${PHONE_NUMBER}&text=${encodedMessage}`;
     } else {
-      // On desktop, use the API link in a smaller popup window for a cleaner look
+      
       const whatsappUrl = `https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${encodedMessage}`;
       window.open(
         whatsappUrl,
@@ -87,6 +89,11 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
         "width=600,height=700,status=no,scrollbars=yes,resizable=yes",
       );
     }
+
+    // Clear the cart and reset the drawer right after placing the order
+    clearCart();
+    setShowDeliveryForm(false);
+    onClose();
   };
 
   return (
@@ -267,7 +274,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                           </label>
                           <input
                             type="tel" // This triggers the number pad on mobile
-                            inputMode="numeric" // Extra hint for mobile browsers
+                            inputMode="numeric" 
                             placeholder="e.g. 08012345678"
                             className="w-full bg-white border border-[#1a0502]/10 p-4 rounded-2xl text-sm text-[#1a0502] outline-none focus:border-[#ff8a00]"
                             value={deliveryDetails.phone}
