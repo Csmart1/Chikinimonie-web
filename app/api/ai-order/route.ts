@@ -4,9 +4,6 @@ import { zodResponseFormat } from "openai/helpers/zod";
 import { z } from "zod";
 import { menuData } from "@/app/context/MenuData";
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-});
 
 // Strict schema guaranteeing the AI returns only valid cart items
 const OrderSchema = z.object({
@@ -27,6 +24,9 @@ const OrderSchema = z.object({
 
 export async function POST(req: NextRequest) {
     try {
+        const openai = new OpenAI({
+            apiKey: process.env.OPENAI_API_KEY,
+        });
         const { prompt } = await req.json();
 
         if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
